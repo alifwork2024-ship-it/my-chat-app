@@ -57,8 +57,8 @@ def private_chat(friend):
         return redirect(f"/chat/{friend}?me={me}")
     pic = get_pic(friend)
     html = f"""
-    <div style="max-width:450px;margin:auto;background:white;height:100vh;display:flex;flex-direction:column;font-family:sans-serif">
-      <div style="display:flex;align-items:center;padding:10px;box-shadow:0 1px 5px #ccc;background:white">
+    <div style="max-width:450px;margin:auto;background:white;min-height:100vh;display:flex;flex-direction:column;font-family:sans-serif;position:relative;padding-bottom:80px">
+      <div style="display:flex;align-items:center;padding:10px;box-shadow:0 1px 5px #ccc;background:white;position:sticky;top:0;z-index:10">
         <a href="/list?me={me}" style="font-size:24px;text-decoration:none;margin-right:10px">←</a>
         <img src="{pic}" style="width:45px;height:45px;border-radius:50%;object-fit:cover">
         <div style="margin-left:10px;flex:1">
@@ -67,10 +67,10 @@ def private_chat(friend):
         </div>
         <span style="font-size:22px">📞 📹 ⓘ</span>
       </div>
-      <div style="flex:1;padding:15px;overflow:auto">
+      <div style="flex:1;padding:15px">
         <div style="text-align:center"><img src="{pic}" style="width:90px;height:90px;border-radius:50%;object-fit:cover"></div>
         <h2 style="text-align:center;margin:5px">{friend}</h2>
-        <p style="text-align:center;color:gray;font-size:13px">You're friends on My Messenger<br>Messages are end-to-end encrypted. Only people in this chat can read them.</p>
+        <p style="text-align:center;color:gray;font-size:13px">You're friends on My Messenger<br>Messages are end-to-end encrypted.</p>
     """
     for sender, msg in private_chats[key]:
         if sender == me:
@@ -79,10 +79,9 @@ def private_chat(friend):
             html += f"""<div style="display:flex;align-items:end;margin:8px 0"><img src="{pic}" style="width:28px;height:28px;border-radius:50%;margin-right:6px;object-fit:cover"><div style="background:#f0f0f0;padding:10px 14px;border-radius:18px;max-width:75%">{msg}</div></div>"""
     html += f"""
       </div>
-      <form method="POST" style="display:flex;padding:10px;gap:8px;align-items:center;border-top:1px solid #eee">
-        <span style="font-size:22px">➕ 📷 🖼️ 🎤</span>
-        <input name="msg" placeholder="Message" required style="flex:1;background:#f0f0f0;border:none;padding:11px 15px;border-radius:20px;outline:none">
-        <button style="border:none;background:none;font-size:24px">👍</button>
+      <form method="POST" style="position:fixed;bottom:0;left:0;right:0;max-width:450px;margin:auto;display:flex;padding:10px;gap:8px;align-items:center;background:white;border-top:1px solid #ddd;z-index:20">
+        <input name="msg" placeholder="Message likho..." required style="flex:1;background:#f0f0f0;border:none;padding:12px 15px;border-radius:20px;outline:none;font-size:16px">
+        <button style="background:#0084ff;color:white;border:none;padding:10px 18px;border-radius:20px;font-size:16px;font-weight:bold">SEND ➤</button>
       </form>
     </div>
     """
