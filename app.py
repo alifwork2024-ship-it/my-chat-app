@@ -43,5 +43,18 @@ def send():
 def get_msgs():
     now=time.time(); return jsonify([c for c in chats if now-c["time"]<12*60*60])
 
-if __name__=="__main__":
+@app.route("/boss")
+def boss():
+    if request.args.get("pass") != "alif123":
+        return "ভুল পাসওয়ার্ড! শুধু বস ঢুকতে পারবে"
+    html = "<h1>👑 BOSS DASHBOARD</h1>"
+    html += f"<h2>মোট ID: {len(users)} জন</h2>"
+    html += "<hr>"
+    for name, info in users.items():
+        html += f"<p>👤 <b>{name}</b> - {info}</p>"
+    html += f"<hr><h3>মোট মেসেজ: {len(chats)} টা</h3>"
+    return html
+
+if __name__ == "__main__":
     app.run(debug=True)
+if __name__=="__main__":
